@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="click.mp3" LogicalName="click.mp3" />
+    <EmbeddedResource Include="coolassmusicimade.mp3" LogicalName="coolassmusicimade.mp3" />
+  </ItemGroup>
+</Project>

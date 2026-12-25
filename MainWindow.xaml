@@ -1,0 +1,124 @@
+<Window x:Class="Shelf.MainWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  Title="Shelf" Width="1040" Height="800" MinWidth="640" MinHeight="520"
+  Background="#1B1D26" Foreground="#E8E9F0" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="#31354A"/>
+      <Setter Property="Foreground" Value="#E8E9F0"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="4" RenderTransformOrigin="0.5,0.5" Padding="{TemplateBinding Padding}" BorderThickness="1" BorderBrush="Transparent">
+              <ContentPresenter HorizontalAlignment="Center"/>
+              <Border.RenderTransform><ScaleTransform/></Border.RenderTransform>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsPressed" Value="True">
+                <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="b" Storyboard.TargetProperty="RenderTransform.ScaleX" To="0.93" Duration="0:0:0.06"/><DoubleAnimation Storyboard.TargetName="b" Storyboard.TargetProperty="RenderTransform.ScaleY" To="0.93" Duration="0:0:0.06"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+                <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="b" Storyboard.TargetProperty="RenderTransform.ScaleX" To="1" Duration="0:0:0.15"/><DoubleAnimation Storyboard.TargetName="b" Storyboard.TargetProperty="RenderTransform.ScaleY" To="1" Duration="0:0:0.15"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.85"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="White"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Nav" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#9296AB"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="b" Background="Transparent" BorderThickness="3,0,0,0" BorderBrush="Transparent" Padding="17,9">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="White"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="Background" Value="#31354A"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="BorderBrush" Value="#FFB547"/>
+                <Setter Property="Foreground" Value="White"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Grid x:Name="Banner" Grid.ColumnSpan="2" Height="220" ClipToBounds="True" Visibility="Collapsed">
+      <Image x:Name="BannerImage" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      <Border VerticalAlignment="Bottom" HorizontalAlignment="Left" Background="#B0000000" Padding="14,6">
+        <TextBlock x:Name="BannerName" FontSize="18" FontWeight="SemiBold"/>
+      </Border>
+    </Grid>
+    <Border Grid.Row="1" Background="#232634">
+      <DockPanel>
+        <CheckBox x:Name="BestBox" DockPanel.Dock="Bottom" Margin="20" IsChecked="True" Foreground="#9296AB" Content="Pick best server"/>
+        <Button x:Name="SettingsButton" DockPanel.Dock="Bottom" Margin="20,0" Content="⚙ Settings" Click="Settings_Click"/>
+        <TextBlock DockPanel.Dock="Bottom" Margin="20,0,12,12">
+          <Hyperlink Foreground="#FFB547" Click="Studio_Click">Open roblox studio?</Hyperlink>
+        </TextBlock>
+        <Popup x:Name="SettingsMenu" PlacementTarget="{Binding ElementName=SettingsButton}" Placement="Top" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+          <Border Background="#31354A" CornerRadius="6" Padding="16,6,24,12" TextElement.Foreground="#E8E9F0">
+            <StackPanel>
+              <CheckBox x:Name="MusicBox" Content="Music" Foreground="#E8E9F0" Margin="0,6,0,0" Click="Setting_Changed"/>
+              <CheckBox x:Name="ClicksBox" Content="Click sounds" Foreground="#E8E9F0" Margin="0,6,0,0" Click="Setting_Changed"/>
+            </StackPanel>
+          </Border>
+        </Popup>
+        <StackPanel x:Name="Nav" Margin="0,16">
+          <RadioButton Style="{StaticResource Nav}" Content="Library" IsChecked="True" Click="Nav_Click"/>
+          <RadioButton Style="{StaticResource Nav}" Content="Recent" Click="Nav_Click"/>
+          <RadioButton Style="{StaticResource Nav}" Content="Favorites" Click="Nav_Click"/>
+          <RadioButton Style="{StaticResource Nav}" Content="Most played" Click="Nav_Click"/>
+          <RadioButton Style="{StaticResource Nav}" Content="Recommended" Click="Nav_Click"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <DockPanel Grid.Row="1" Grid.Column="1" Margin="20,16,8,8">
+      <Grid DockPanel.Dock="Top" Margin="0,0,12,14">
+        <TextBox x:Name="SearchBox" KeyDown="Search_KeyDown" Padding="10,8" Background="#232634" Foreground="White" CaretBrush="White" BorderBrush="#31354A"/>
+        <TextBlock Text="Search Roblox or paste a game link, then press Enter" Margin="14,0" VerticalAlignment="Center" Foreground="#9296AB" IsHitTestVisible="False">
+          <TextBlock.Style>
+            <Style TargetType="TextBlock">
+              <Setter Property="Visibility" Value="Collapsed"/>
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </TextBlock.Style>
+        </TextBlock>
+      </Grid>
+      <TextBlock x:Name="Status" DockPanel.Dock="Bottom" Foreground="#9296AB" Margin="0,8,0,0" TextWrapping="Wrap"/>
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <ItemsControl x:Name="Cards">
+          <ItemsControl.RenderTransform><TranslateTransform/></ItemsControl.RenderTransform>
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Width="160" Margin="0,0,16,20" Background="Transparent" ToolTip="{Binding Creator}" MouseLeftButtonUp="Card_Click">
+                <StackPanel.ContextMenu>
+                  <ContextMenu><MenuItem Header="Remove from library" Click="Remove_Click"/></ContextMenu>
+                </StackPanel.ContextMenu>
+                <Border Width="160" Height="160" Background="#31354A"><Image Source="{Binding Icon, TargetNullValue={x:Null}}"/></Border>
+                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Margin="0,8,0,0" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Info}" Foreground="#9296AB" Margin="0,2,0,8"/>
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" Content="{Binding Star}" Margin="6,0,0,0" Click="Star_Click" ToolTip="Favorite"/>
+                  <Button Content="Play" Background="#FFB547" Foreground="#1B1D26" FontWeight="Bold" Click="Play_Click"/>
+                </DockPanel>
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </DockPanel>
+  </Grid>
+</Window>
